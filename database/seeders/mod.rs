@@ -1,4 +1,5 @@
 use laravel::db::seeder;
+use laravel::hash;
 use laravel::model::create;
 
 use crate::models::User;
@@ -8,8 +9,11 @@ pub async fn database() -> laravel::Result<()> {
     // User::factory().count(10).create().await?;
 
     create!(User::factory() {
-        name: "Test User",
-        email: "test@example.com",
+        username: "gaby15103",
+        first_name: "Gabriel",
+        last_name: "Morin",
+        email: "gabrielmorin03@outlook.com",
+        password: hash::make("Qwerty123!").await?,
     })
     .await?;
 
