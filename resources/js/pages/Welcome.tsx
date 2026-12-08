@@ -1,4 +1,4 @@
-import { Button } from '@/components/ui/button';
+import {Button} from '@/components/ui/button';
 import {
     Card,
     CardContent,
@@ -7,8 +7,9 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
-import { Separator } from '@/components/ui/separator';
+import {Separator} from '@/components/ui/separator';
 import laravel from '../../images/laravel.svg';
+import {Link} from '@inertiajs/react';
 
 interface Props {
     laravelVersion: string;
@@ -16,7 +17,7 @@ interface Props {
 
 const docsUrl = 'https://laravel.com/rust/docs';
 
-export default function Welcome({ laravelVersion }: Props) {
+export default function Welcome({laravelVersion}: Props) {
     return (
         <div className="flex min-h-screen flex-col justify-between bg-background text-foreground">
             <header className="border-b">
@@ -33,17 +34,18 @@ export default function Welcome({ laravelVersion }: Props) {
                     </div>
 
                     <div className="flex items-center gap-2">
-                        <Button variant="ghost" size="sm" asChild>
-                            <a href="/login">Sign in</a>
+                        <Button variant="ghost" size="sm" render={<Link href="/login"/>}>
+                            Sign in
                         </Button>
-                        <Button size="sm" asChild>
-                            <a href="/register">Get started</a>
+                        <Button size="sm" render={<Link href="/register"/>}>
+                            Get started
                         </Button>
                     </div>
                 </div>
             </header>
 
-            <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-12 sm:px-6">
+            <main
+                className="mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-4 py-12 sm:px-6">
                 <Card className="w-full max-w-lg">
                     <CardHeader>
                         <div className="flex items-center justify-between gap-2">
@@ -65,7 +67,7 @@ export default function Welcome({ laravelVersion }: Props) {
                     </CardHeader>
 
                     <CardContent className="space-y-4">
-                        <Separator />
+                        <Separator/>
                         <div className="grid gap-3 text-sm sm:grid-cols-2">
                             <div className="rounded-lg border p-3">
                                 <p className="font-medium">Recipes & Notes</p>
@@ -86,17 +88,12 @@ export default function Welcome({ laravelVersion }: Props) {
 
                     <CardFooter className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex items-center gap-2">
-                            <Button asChild>
-                                <a href="/dashboard">Open workspace</a>
+                            <Button render={<Link href="/dashboard"/>}>
+                                Open workspace
                             </Button>
-                            <Button variant="outline" asChild>
-                                <a
-                                    href={docsUrl}
-                                    target="_blank"
-                                    rel="noreferrer"
-                                >
-                                    Documentation
-                                </a>
+                            <Button variant="outline" render={<Link href={docsUrl} target="_blank"
+                                                                    rel="noreferrer"/>}>
+                                Documentation
                             </Button>
                         </div>
                     </CardFooter>
@@ -104,7 +101,8 @@ export default function Welcome({ laravelVersion }: Props) {
             </main>
 
             <footer className="border-t py-4">
-                <div className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-muted-foreground sm:px-6">
+                <div
+                    className="mx-auto flex max-w-5xl items-center justify-between px-4 text-xs text-muted-foreground sm:px-6">
                     <span>Home Recipe</span>
                     <span>Laravel for Rust v{laravelVersion}</span>
                 </div>
