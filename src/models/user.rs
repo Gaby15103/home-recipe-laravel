@@ -1,11 +1,10 @@
+use crate::models::{Role, UserSession};
 use laravel::auth::{Authenticatable, RememberToken};
-use laravel::db::sqlx::types::uuid::{self};
 use laravel::hash::PasswordHash;
 use laravel::model::{BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::str::{Uuid, uuid};
 use laravel::time::Timestamp;
-
-use crate::models::{Role, UserSession};
+use serde_json::json;
 
 #[model]
 #[derive(Authenticatable)]
@@ -20,7 +19,6 @@ pub struct User {
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
     pub avatar_url: Option<String>,
-    #[default]
     pub preferences: serde_json::Value,
     #[default]
     pub is_active: bool,
@@ -49,6 +47,7 @@ impl UserFactory {
         let first_name = fake.first_name();
         let last_name = fake.last_name();
         let username = fake.user_name();
+        let preferences = json!({"theme":"dark","language":"fr"});
 
         create!(User {
             id: uuid(),
@@ -60,6 +59,7 @@ impl UserFactory {
             avatar_url: None::<String>,
             is_active: true,
             email_verified_at: laravel::now(),
+            preferences,
         })
     }
 

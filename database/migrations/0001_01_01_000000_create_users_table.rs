@@ -34,7 +34,7 @@ pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("sessions", |table| {
             table.string("id").primary();
-            table.big_integer("user_id").nullable().index();
+            table.foreign_uuid("user_id").constrained().cascade_on_delete();
             table.string("ip_address").length(45).nullable();
             table.text("user_agent").nullable();
             table.long_text("payload");
