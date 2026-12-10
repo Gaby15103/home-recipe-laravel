@@ -30,6 +30,7 @@ function getAvatarSrc(avatarUrl?: string | null): string {
 }
 
 export default function NavUserComponents({user}: NavUserComponentsProps) {
+    console.log(user);
     const isAdminOrMod =
         user?.role === 'ADMIN' || user?.role === 'MODERATOR';
 

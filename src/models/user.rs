@@ -1,4 +1,4 @@
-use crate::models::{Role, UserSession};
+use crate::models::{Recipe, RecipeNote, Role, UserSession};
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
 use laravel::model::{BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model};
@@ -30,13 +30,18 @@ pub struct User {
     pub two_factor_challenge_token: Option<String>,
     pub two_factor_challenge_expires_at: Option<Timestamp>,
     #[belongs_to_many(
-        table = "role_user",
+        table = "user_roles",
         foreign_join_key = "user_id",
         related_join_key = "role_id",
     )]
     pub roles: BelongsToMany<Role>,
     #[has_many(foreign_key = "user_id", local_key = "id")]
     pub sessions: HasMany<UserSession>,
+    #[has_many(foreign_key = "author_id", local_key = "id")]
+    pub recipes: HasMany<Recipe>,
+
+    #[has_many(foreign_key = "author_id", local_key = "id")]
+    pub recipe_notes: HasMany<RecipeNote>,
 }
 
 #[factory(User)]

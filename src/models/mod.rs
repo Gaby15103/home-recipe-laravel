@@ -1,7 +1,25 @@
 mod user;
 mod role;
 mod user_session;
+mod recipe;
+mod ingredient_unit;
+mod ingredient_group;
+mod ingredient;
+mod step_group;
+mod step;
+mod recipe_note;
+mod recipe_version;
+mod tag;
 
 pub use user::{User, UserFactory};
 pub use role::{Role, RoleFactory};
 pub use user_session::UserSession;
+pub use ingredient::{Ingredient, IngredientFactory};
+pub use ingredient_group::{IngredientGroup, IngredientGroupFactory};
+pub use ingredient_unit::{IngredientUnit, IngredientUnitFactory};
+pub use recipe::{Recipe, RecipeFactory};
+pub use recipe_note::{RecipeNote, RecipeNoteFactory};
+pub use recipe_version::{RecipeVersion, RecipeVersionFactory};
+pub use step::{Step, StepFactory};
+pub use step_group::{StepGroup, StepGroupFactory};
+pub use tag::{Tag, TagFactory};

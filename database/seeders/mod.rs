@@ -1,14 +1,15 @@
 use laravel::db::seeder;
 use laravel::hash;
 use laravel::model::create;
+use laravel::url::__private::name;
 use serde_json::json;
-use crate::models::User;
+use crate::models::{Role, User};
 
 #[seeder(default, without_events)]
 pub async fn database() -> laravel::Result<()> {
     // User::factory().count(10).create().await?;
 
-    create!(User::factory() {
+    let user = create!(User::factory() {
             email: "gabrielmorin03@outlook.com",
             username: "gaby15103",
             first_name: "Gabriel",
@@ -18,6 +19,12 @@ pub async fn database() -> laravel::Result<()> {
             preferences: json!({"theme": "dark","language": "fr",}),
         })
     .await?;
+    let admin = create!(Role::factory() {
+        name: "Admin",
+        description: "Admin role",
+    }).await?;
+
+    user.roles().attach(admin.id).await?;
 
     Ok(())
 }
