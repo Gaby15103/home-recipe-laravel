@@ -1,23 +1,10 @@
-import {ReactNode, useEffect, useState} from 'react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Link, usePage } from '@inertiajs/react';
-import {
-    BookOpen,
-    Clock,
-    Flame,
-    Plus,
-    Search,
-    Users,
-    Utensils,
-} from 'lucide-react';
+import { BookOpen, Clock, Flame, Plus, Search, Users, Utensils } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import {
-    Card,
-    CardDescription,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
+import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { User } from '@/types/User';
-import PublicLayout from "@/layouts/PublicLayout";
+import PublicLayout from '@/layouts/PublicLayout';
 
 interface RecipeItem {
     id: string | number;
@@ -49,9 +36,7 @@ function getRecipeImageSrc(imageUrl?: string | null): string | null {
     if (!raw) return null;
     if (raw.startsWith('http://') || raw.startsWith('https://')) return raw;
 
-    const clean = raw
-        .replace(/^\/+/, '')
-        .replace(/^(public\/|storage\/)+/, '');
+    const clean = raw.replace(/^\/+/, '').replace(/^(public\/|storage\/)+/, '');
 
     return clean ? `/storage/${clean}` : null;
 }
@@ -61,9 +46,7 @@ export default function Welcome() {
     const user = props.auth?.user ?? null;
     const isAuthenticated = Boolean(user);
 
-    const [recentRecipes, setRecentRecipes] = useState<RecipeItem[]>(
-        props.recentRecipes ?? [],
-    );
+    const [recentRecipes, setRecentRecipes] = useState<RecipeItem[]>(props.recentRecipes ?? []);
     const [isLoading, setIsLoading] = useState<boolean>(!props.recentRecipes);
 
     useEffect(() => {
@@ -94,7 +77,7 @@ export default function Welcome() {
             }
         }
 
-        loadRecentRecipes();
+        void loadRecentRecipes();
         return () => {
             cancelled = true;
         };
@@ -109,11 +92,9 @@ export default function Welcome() {
                             {t('Home.BadgeNew')} 🚀
                         </div>
                         <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
-                            {"WelcomeBack"+user?.username } 🍳
+                            {'WelcomeBack' + user?.username} 🍳
                         </h1>
-                        <p className="max-w-2xl text-lg text-muted-foreground">
-                            Ready To Cook
-                        </p>
+                        <p className="max-w-2xl text-lg text-muted-foreground">Ready To Cook</p>
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -124,9 +105,7 @@ export default function Welcome() {
                                         <Plus className="h-6 w-6" />
                                     </div>
                                     <CardTitle>Create Recipe</CardTitle>
-                                    <CardDescription>
-                                        Share a new culinary masterpiece with the world.
-                                    </CardDescription>
+                                    <CardDescription>Share a new culinary masterpiece with the world.</CardDescription>
                                 </CardHeader>
                             </Link>
                         </Card>
@@ -138,9 +117,7 @@ export default function Welcome() {
                                         <BookOpen className="h-6 w-6" />
                                     </div>
                                     <CardTitle>My Library</CardTitle>
-                                    <CardDescription>
-                                        Browse the recipes you've saved and created.
-                                    </CardDescription>
+                                    <CardDescription>Browse the recipes you've saved and created.</CardDescription>
                                 </CardHeader>
                             </Link>
                         </Card>
@@ -152,9 +129,7 @@ export default function Welcome() {
                                         <Search className="h-6 w-6" />
                                     </div>
                                     <CardTitle>Explore</CardTitle>
-                                    <CardDescription>
-                                        Discover trending recipes from other home chefs.
-                                    </CardDescription>
+                                    <CardDescription>Discover trending recipes from other home chefs.</CardDescription>
                                 </CardHeader>
                             </Link>
                         </Card>
@@ -162,9 +137,7 @@ export default function Welcome() {
 
                     <div className="pt-4">
                         <div className="mb-6 flex items-center justify-between border-b pb-4">
-                            <h2 className="text-2xl font-semibold tracking-tight">
-                                Recently Added
-                            </h2>
+                            <h2 className="text-2xl font-semibold tracking-tight">Recently Added</h2>
                             <Button
                                 variant="ghost"
                                 className="text-primary hover:text-primary"
@@ -175,66 +148,60 @@ export default function Welcome() {
                         </div>
 
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                            {isLoading ? (
-                                Array.from({ length: 4 }).map((_, i) => (
-                                    <div
-                                        key={i}
-                                        className="animate-pulse rounded-xl border bg-card p-2"
-                                    >
-                                        <div className="mb-3 aspect-video rounded-lg bg-muted" />
-                                        <div className="space-y-2 px-2">
-                                            <div className="h-4 w-3/4 rounded bg-muted" />
-                                            <div className="h-3 w-1/2 rounded bg-muted" />
-                                        </div>
-                                    </div>
-                                ))
-                            ) : (
-                                recentRecipes.map((recipe) => {
-                                    const imgSrc = getRecipeImageSrc(recipe.image_url);
-                                    const totalMinutes =
-                                        (recipe.prep_time_minutes ?? 0) +
-                                        (recipe.cook_time_minutes ?? 0);
+                            {isLoading
+                                ? Array.from({ length: 4 }).map((_, i) => (
+                                      <div key={i} className="animate-pulse rounded-xl border bg-card p-2">
+                                          <div className="mb-3 aspect-video rounded-lg bg-muted" />
+                                          <div className="space-y-2 px-2">
+                                              <div className="h-4 w-3/4 rounded bg-muted" />
+                                              <div className="h-3 w-1/2 rounded bg-muted" />
+                                          </div>
+                                      </div>
+                                  ))
+                                : recentRecipes.map((recipe) => {
+                                      const imgSrc = getRecipeImageSrc(recipe.image_url);
+                                      const totalMinutes =
+                                          (recipe.prep_time_minutes ?? 0) + (recipe.cook_time_minutes ?? 0);
 
-                                    return (
-                                        <Link
-                                            key={recipe.id}
-                                            href={`/recipes/${recipe.id}`}
-                                            className="group relative rounded-xl border bg-card p-2 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
-                                        >
-                                            <div className="mb-3 aspect-video overflow-hidden rounded-lg bg-muted">
-                                                {imgSrc ? (
-                                                    <img
-                                                        src={imgSrc}
-                                                        alt={recipe.title}
-                                                        className="h-full w-full object-cover transition-transform group-hover:scale-110"
-                                                    />
-                                                ) : (
-                                                    <div className="flex h-full w-full items-center justify-center text-muted-foreground/40">
-                                                        <Utensils className="h-10 w-10" />
-                                                    </div>
-                                                )}
-                                            </div>
-                                            <div className="px-2 pb-2">
-                                                <h3 className="mb-2 truncate font-medium leading-none">
-                                                    {recipe.title}
-                                                </h3>
-                                                <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                                                    <span className="flex items-center gap-1">
-                                                        <Clock className="h-3 w-3" />
-                                                        {totalMinutes}m
-                                                    </span>
-                                                    {recipe.servings != null && (
-                                                        <span className="flex items-center gap-1">
-                                                            <Flame className="h-3 w-3" />
-                                                            {recipe.servings}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </div>
-                                        </Link>
-                                    );
-                                })
-                            )}
+                                      return (
+                                          <Link
+                                              key={recipe.id}
+                                              href={`/recipes/${recipe.id}`}
+                                              className="group relative rounded-xl border bg-card p-2 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+                                          >
+                                              <div className="mb-3 aspect-video overflow-hidden rounded-lg bg-muted">
+                                                  {imgSrc ? (
+                                                      <img
+                                                          src={imgSrc}
+                                                          alt={recipe.title}
+                                                          className="h-full w-full object-cover transition-transform group-hover:scale-110"
+                                                      />
+                                                  ) : (
+                                                      <div className="flex h-full w-full items-center justify-center text-muted-foreground/40">
+                                                          <Utensils className="h-10 w-10" />
+                                                      </div>
+                                                  )}
+                                              </div>
+                                              <div className="px-2 pb-2">
+                                                  <h3 className="mb-2 truncate font-medium leading-none">
+                                                      {recipe.title}
+                                                  </h3>
+                                                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                                                      <span className="flex items-center gap-1">
+                                                          <Clock className="h-3 w-3" />
+                                                          {totalMinutes}m
+                                                      </span>
+                                                      {recipe.servings != null && (
+                                                          <span className="flex items-center gap-1">
+                                                              <Flame className="h-3 w-3" />
+                                                              {recipe.servings}
+                                                          </span>
+                                                      )}
+                                                  </div>
+                                              </div>
+                                          </Link>
+                                      );
+                                  })}
                         </div>
                     </div>
 
@@ -248,27 +215,21 @@ export default function Welcome() {
                                     <Users className="h-6 w-6 text-primary" />
                                 </div>
                                 <h4 className="font-bold">{t('Home.Feature1Title')}</h4>
-                                <p className="text-sm text-muted-foreground">
-                                    {t('Home.Feature1Desc')}
-                                </p>
+                                <p className="text-sm text-muted-foreground">{t('Home.Feature1Desc')}</p>
                             </div>
                             <div className="flex flex-col items-center space-y-3 text-center">
                                 <div className="rounded-2xl border bg-background p-3 shadow-sm">
                                     <Flame className="h-6 w-6 text-orange-500" />
                                 </div>
                                 <h4 className="font-bold">{t('Home.Feature2Title')}</h4>
-                                <p className="text-sm text-muted-foreground">
-                                    {t('Home.Feature2Desc')}
-                                </p>
+                                <p className="text-sm text-muted-foreground">{t('Home.Feature2Desc')}</p>
                             </div>
                             <div className="flex flex-col items-center space-y-3 text-center">
                                 <div className="rounded-2xl border bg-background p-3 shadow-sm">
                                     <Clock className="h-6 w-6 text-blue-500" />
                                 </div>
                                 <h4 className="font-bold">{t('Home.Feature3Title')}</h4>
-                                <p className="text-sm text-muted-foreground">
-                                    {t('Home.Feature3Desc')}
-                                </p>
+                                <p className="text-sm text-muted-foreground">{t('Home.Feature3Desc')}</p>
                             </div>
                         </div>
                     </div>

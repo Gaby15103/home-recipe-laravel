@@ -1,5 +1,5 @@
-﻿import {usePage} from '@inertiajs/react';
-import type {User} from '@/types/User';
+﻿import { usePage } from '@inertiajs/react';
+import type { User } from '@/types/User';
 
 export interface SharedPageProps {
     user?: User | null;
@@ -7,6 +7,6 @@ export interface SharedPageProps {
 }
 
 export function useAuthUser(): User | null {
-    const {props} = usePage<SharedPageProps>();
+    const { props } = usePage<SharedPageProps>();
     return props.user ?? null;
 }

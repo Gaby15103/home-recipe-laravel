@@ -13,8 +13,7 @@
         "types": ["vite/client", "node", "@vgpu/wgsl/wgsl-types"],
         "paths": {
             "@/*": ["./resources/js/*"]
-        },
-        "baseUrl": ".",
+        }
     },
     "include": ["resources/js/**/*.ts", "resources/js/**/*.tsx", "vite.config.ts"]
 }

@@ -1,14 +1,14 @@
-﻿import {useState} from 'react';
-import {router, usePage} from '@inertiajs/react';
-import {i18n} from '@lingui/core';
-import {Button} from '@/components/ui/button';
+﻿import { useState } from 'react';
+import { router, usePage } from '@inertiajs/react';
+import { i18n } from '@lingui/core';
+import { Button } from '@/components/ui/button';
 import {
     DropdownMenu,
     DropdownMenuContent,
     DropdownMenuItem,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import {cn} from '@/../lib/utils';
+import { cn } from '@/../lib/utils';
 
 const AVAILABLE_LOCALES = ['en', 'fr'] as const;
 export type AppLocale = (typeof AVAILABLE_LOCALES)[number];
@@ -35,7 +35,7 @@ export function applyLocale(nextLocale: AppLocale) {
 }
 
 export function LanguageSwitcher() {
-    const {props} = usePage<PageProps>();
+    const { props } = usePage<PageProps>();
     const user = props.auth?.user ?? null;
 
     const [currentLocale, setCurrentLocale] = useState<AppLocale>(() => {
@@ -54,7 +54,7 @@ export function LanguageSwitcher() {
                 '/profile/preferences',
                 {
                     preferences: {
-                        ...(user.preferences ?? {}),
+                        ...user.preferences,
                         language: newLocale,
                     },
                 },
@@ -71,15 +71,13 @@ export function LanguageSwitcher() {
 
     return (
         <DropdownMenu>
-            <DropdownMenuTrigger render={<Button
-                type="button"
-                variant="outline"
-                className="gap-2 rounded-xl border-2 font-bold uppercase"
-            >
-                {currentLocale}
-            </Button>}>
-
-            </DropdownMenuTrigger>
+            <DropdownMenuTrigger
+                render={
+                    <Button type="button" variant="outline" className="gap-2 rounded-xl border-2 font-bold uppercase">
+                        {currentLocale}
+                    </Button>
+                }
+            ></DropdownMenuTrigger>
 
             <DropdownMenuContent align="end" className="rounded-xl border-2">
                 {AVAILABLE_LOCALES.map((loc) => (
@@ -88,13 +86,7 @@ export function LanguageSwitcher() {
                         className="cursor-pointer font-medium uppercase"
                         onClick={() => handleLanguageChange(loc)}
                     >
-                        <span
-                            className={cn(
-                                currentLocale === loc && 'font-bold text-primary',
-                            )}
-                        >
-                            {loc}
-                        </span>
+                        <span className={cn(currentLocale === loc && 'font-bold text-primary')}>{loc}</span>
                     </DropdownMenuItem>
                 ))}
             </DropdownMenuContent>

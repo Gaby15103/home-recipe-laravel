@@ -13,10 +13,6 @@ export function UserAvatar({ user }: { user: AvatarUser }) {
     }
 
     return (
-        <img
-            src={user.avatar_url}
-            alt={`${user.username}'s avatar`}
-            className="h-9 w-9 rounded-full object-cover"
-        />
+        <img src={user.avatar_url} alt={`${user.username}'s avatar`} className="h-9 w-9 rounded-full object-cover" />
     );
 }

@@ -1,7 +1,7 @@
 import '../css/app.css';
 import { createInertiaApp, router } from '@inertiajs/react';
-import {Container, createRoot} from "react-dom/client";
-import {ThemeProvider} from "@/components/theme-provider";
+import { Container, createRoot } from 'react-dom/client';
+import { ThemeProvider } from '@/components/theme-provider';
 
 void createInertiaApp({
     serverHead: true,
