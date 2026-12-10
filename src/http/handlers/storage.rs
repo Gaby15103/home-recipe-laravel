@@ -1,5 +1,4 @@
-﻿use laravel::prelude::*;
-use laravel::storage::{self, FileResponse, NotFound};
+﻿use laravel::storage::{self, FileResponse, NotFound};
 
 pub async fn show(path: String) -> laravel::Result<FileResponse> {
     let clean = path.trim_start_matches('/');
