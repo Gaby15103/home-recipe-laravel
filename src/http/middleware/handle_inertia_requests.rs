@@ -1,6 +1,6 @@
+use crate::models::User;
 use laravel::inertia::{self, Props, props};
 use laravel::prelude::*;
-use crate::models::User;
 
 pub struct HandleInertiaRequests;
 

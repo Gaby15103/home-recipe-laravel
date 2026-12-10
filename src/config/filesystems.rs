@@ -7,9 +7,7 @@ fn filesystems(env: &Env) -> Filesystems {
 
     filesystems.add_disk(
         "public",
-        LocalDisk::new("storage/app/public")
-            .mount("/storage")
-            .public(),
+        LocalDisk::new("storage/app/public").mount("/storage").public(),
     );
 
     filesystems

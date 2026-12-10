@@ -29,11 +29,7 @@ pub struct User {
     pub two_factor_confirmed_at: Option<Timestamp>,
     pub two_factor_challenge_token: Option<String>,
     pub two_factor_challenge_expires_at: Option<Timestamp>,
-    #[belongs_to_many(
-        table = "user_roles",
-        foreign_join_key = "user_id",
-        related_join_key = "role_id",
-    )]
+    #[belongs_to_many(table = "user_roles", foreign_join_key = "user_id", related_join_key = "role_id")]
     pub roles: BelongsToMany<Role>,
     #[has_many(foreign_key = "user_id", local_key = "id")]
     pub sessions: HasMany<UserSession>,

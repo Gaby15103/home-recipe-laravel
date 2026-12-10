@@ -1,5 +1,5 @@
-﻿use laravel::routing::Router;
-use crate::http::handlers::auth;
+﻿use crate::http::handlers::auth;
+use laravel::routing::Router;
 
 pub fn register_auth_routes(route: &mut Router) {
     route.get("/login", auth::login_show);

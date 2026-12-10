@@ -1,8 +1,8 @@
-﻿use laravel::auth::Authenticated;
+﻿use crate::models::User;
+use laravel::auth::Authenticated;
 use laravel::prelude::*;
 use laravel::storage;
 use laravel::str::uuid;
-use crate::models::User;
 
 #[laravel::input]
 #[validate(authenticated)]
@@ -16,9 +16,7 @@ pub async fn update_avatar(
 ) -> laravel::Result<Redirect> {
     if let Some(new_path) = input.avatar_path {
         if let Some(old_path) = user.avatar_url.as_deref() {
-            let clean_old = old_path
-                .trim_start_matches('/')
-                .trim_start_matches("storage/");
+            let clean_old = old_path.trim_start_matches('/').trim_start_matches("storage/");
             if clean_old.starts_with("avatars/") && !clean_old.contains("..") {
                 let _ = storage::disk("public")?.delete(clean_old).await;
             }
@@ -35,7 +33,6 @@ pub async fn update_avatar(
             user.avatar_url = Some(target);
             user.update().await?;
         }
-
     }
 
     Ok(Redirect::back())

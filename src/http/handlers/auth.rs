@@ -3,14 +3,14 @@ use crate::models::User;
 use laravel::auth::Auth;
 use laravel::hash::Password;
 use laravel::http::Redirect;
+use laravel::inertia::Inertia;
 use laravel::inertia::{self, Page, props};
+use laravel::model::create;
 use laravel::prelude::Valid;
 use laravel::rate_limit;
 use laravel::rate_limit::Limit;
 use laravel::validation::ValidRequest;
-use laravel::model::create;
 use serde_json::json;
-use laravel::inertia::Inertia;
 
 #[laravel::auth::page(login)]
 pub async fn login_show() -> Page {
@@ -78,7 +78,8 @@ pub async fn register(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel
         first_name: &form.first_name,
         last_name: &form.last_name,
         preferences: &preferences,
-    }).await?;
+    })
+    .await?;
 
     auth.login(&user).await?;
 

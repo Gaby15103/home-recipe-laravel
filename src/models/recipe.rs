@@ -1,7 +1,5 @@
 ﻿use crate::models::{IngredientGroup, RecipeNote, RecipeVersion, StepGroup, Tag, User};
-use laravel::model::{
-    BelongsTo, BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model,
-};
+use laravel::model::{BelongsTo, BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::str::{Uuid, uuid};
 use serde_json::json;
 
@@ -35,11 +33,7 @@ pub struct Recipe {
     #[has_many(foreign_key = "recipe_id", local_key = "id")]
     pub versions: HasMany<RecipeVersion>,
 
-    #[belongs_to_many(
-        table = "recipe_tags",
-        foreign_join_key = "recipe_id",
-        related_join_key = "tag_id",
-    )]
+    #[belongs_to_many(table = "recipe_tags", foreign_join_key = "recipe_id", related_join_key = "tag_id")]
     pub tags: BelongsToMany<Tag>,
 }
 
