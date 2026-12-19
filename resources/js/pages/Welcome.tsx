@@ -111,7 +111,7 @@ export default function Welcome() {
                         </Card>
 
                         <Card className="cursor-pointer transition-all hover:scale-[1.02] hover:bg-accent">
-                            <Link href="/recipes" className="block h-full">
+                            <Link href="/recipe" className="block h-full">
                                 <CardHeader>
                                     <div className="mb-2 w-fit rounded-lg bg-orange-500 p-2 text-white">
                                         <BookOpen className="h-6 w-6" />
@@ -141,7 +141,7 @@ export default function Welcome() {
                             <Button
                                 variant="ghost"
                                 className="text-primary hover:text-primary"
-                                render={<Link href="/recipes" />}
+                                render={<Link href="/recipe" />}
                             >
                                 View All →
                             </Button>

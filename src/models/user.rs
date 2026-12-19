@@ -40,6 +40,12 @@ pub struct User {
     pub recipe_notes: HasMany<RecipeNote>,
 }
 
+impl User {
+    pub fn has_any_role(&self, allowed: &[String]) -> bool {
+        self.roles.iter().any(|role| allowed.contains(&role.name))
+    }
+}
+
 #[factory(User)]
 pub struct UserFactory;
 

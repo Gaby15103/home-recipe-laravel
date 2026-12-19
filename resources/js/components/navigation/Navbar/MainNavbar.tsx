@@ -41,7 +41,7 @@ export default function MainNavbar() {
                                         Home
                                     </Link>
                                     <Link
-                                        href="/recipes"
+                                        href="/recipe"
                                         onClick={() => setIsMobileMenuOpen(false)}
                                         className="flex items-center rounded-md p-3 text-sm font-medium hover:bg-accent"
                                     >
@@ -125,7 +125,7 @@ export default function MainNavbar() {
 
                     <nav className="hidden items-center gap-6 md:flex">
                         <Link
-                            href="/recipes"
+                            href="/recipe"
                             className="text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground"
                         >
                             Recipes
