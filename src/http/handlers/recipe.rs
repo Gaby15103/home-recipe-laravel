@@ -8,14 +8,25 @@ use laravel::inertia::{Page, props};
 use laravel::inertia;
 
 pub async fn show_all(Query(filter):Query<RecipeFilter>, auth: Auth<User>) -> laravel::Result<Page> {
-    let user = auth.user().await?;
-    let is_privileged = user.as_ref().is_some_and(|u| {
-        u.has_any_role(&[
-            "admin".to_owned(),
-            "moderator".to_owned(),
-            "superuser".to_owned(),
-        ])
-    });
+    let auth_user = auth.user().await?;
+    let user = match auth_user {
+        Some(u) => User::query()
+            .with(User::roles)
+            .find(u.id)
+            .await?
+            .or(Some(u)),
+        None => None,
+    };
+
+    let is_privileged = user
+        .as_ref()
+        .is_some_and(|u| {
+            u.has_any_role(&[
+                "admin",
+                "moderator",
+                "superuser",
+            ])
+        });
 
     if filter.wants_scope() && !is_privileged {
         return Err(laravel::Error::msg("Insufficient permissions for scope=true"));

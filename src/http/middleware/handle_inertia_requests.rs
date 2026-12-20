@@ -6,11 +6,23 @@ pub struct HandleInertiaRequests;
 
 impl inertia::Middleware for HandleInertiaRequests {
     async fn share(&self, request: &Request) -> laravel::Result<Props> {
-        let user: Option<User> = request.user().await?;
+        let mut user: Option<User> = request.user().await?;
+        if let Some(ref mut u) = user {
+            // Use whichever relation-loading API your laravel-rust version exposes:
+            // u.load(User::roles()).await?;
+            if let Some(loaded) = User::query().with(User::roles).find(u.id).await? {
+                *u = loaded;
+            }
+        }
+        let roles: Vec<String> = user
+            .as_ref()
+            .map(|u| u.roles.iter().map(|r| r.name.clone()).collect())
+            .unwrap_or_default();
         Ok(props! {
             name => laravel::config().app.name.clone(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
-            user => user
+            user => user,
+            roles => roles,
         })
     }
 

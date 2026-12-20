@@ -1,7 +1,7 @@
 use crate::models::{Recipe, RecipeNote, Role, UserSession};
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
-use laravel::model::{BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model};
+use laravel::model::{create, factory, model, BelongsToMany, Faker, HasMany, IntoCreate, Relation};
 use laravel::str::{Uuid, uuid};
 use laravel::time::Timestamp;
 use serde_json::json;
@@ -41,8 +41,8 @@ pub struct User {
 }
 
 impl User {
-    pub fn has_any_role(&self, allowed: &[String]) -> bool {
-        self.roles.iter().any(|role| allowed.contains(&role.name))
+    pub fn has_any_role(&self, allowed: &[&str]) -> bool {
+        self.roles.iter().any(|role| allowed.contains(&role.name.as_str()))
     }
 }
 

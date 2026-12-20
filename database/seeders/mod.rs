@@ -19,8 +19,8 @@ pub async fn database() -> laravel::Result<()> {
     })
     .await?;
     let admin = create!(Role::factory() {
-        name: "Admin",
-        description: "Admin role",
+        name: "admin",
+        description: "admin role",
     })
     .await?;
 

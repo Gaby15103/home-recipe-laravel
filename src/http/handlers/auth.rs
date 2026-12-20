@@ -79,7 +79,7 @@ pub async fn register(auth: Auth<User>, Valid(form): Valid<Register>) -> laravel
         last_name: &form.last_name,
         preferences: &preferences,
     })
-    .await?;
+        .await?;
 
     auth.login(&user).await?;
 

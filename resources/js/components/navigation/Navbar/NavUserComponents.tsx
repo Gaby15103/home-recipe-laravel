@@ -12,7 +12,7 @@ import {
     DropdownMenuSeparator,
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
-import type { User } from '@/types/User';
+import {hasPrivilegedRole, User} from '@/types/User';
 
 interface NavUserComponentsProps {
     user?: User | null;
@@ -24,7 +24,7 @@ function getAvatarSrc(avatarUrl?: string | null): string {
 
 export default function NavUserComponents({ user }: NavUserComponentsProps) {
     console.log(user);
-    const isAdminOrMod = user?.role === 'ADMIN' || user?.role === 'MODERATOR';
+    const isAdminOrMod = hasPrivilegedRole(user);
 
     return (
         <div className="flex items-center gap-2">
@@ -93,7 +93,7 @@ export default function NavUserComponents({ user }: NavUserComponentsProps) {
                                 <DropdownMenuItem
                                     render={
                                         <Link
-                                            href="/admin-dashboard"
+                                            href="/admin"
                                             className="flex w-full cursor-pointer items-center"
                                         />
                                     }
