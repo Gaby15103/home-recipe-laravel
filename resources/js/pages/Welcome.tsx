@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import type { User } from '@/types/User';
 import PublicLayout from '@/layouts/PublicLayout';
+import {useAuthUser} from "@/hooks/useAuthUser";
 
 interface RecipeItem {
     id: string | number;
@@ -43,8 +44,7 @@ function getRecipeImageSrc(imageUrl?: string | null): string | null {
 
 export default function Welcome() {
     const { props } = usePage<PageProps>();
-    const user = props.auth?.user ?? null;
-    const isAuthenticated = Boolean(user);
+    const user = useAuthUser();
 
     const [recentRecipes, setRecentRecipes] = useState<RecipeItem[]>(props.recentRecipes ?? []);
     const [isLoading, setIsLoading] = useState<boolean>(!props.recentRecipes);
@@ -85,11 +85,11 @@ export default function Welcome() {
 
     return (
         <div className="space-y-12 pb-10">
-            {isAuthenticated ? (
+            {user ? (
                 <section className="space-y-12">
                     <div className="flex flex-col gap-2">
                         <div className="mb-2 inline-flex w-fit items-center rounded-full border bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                            {t('Home.BadgeNew')} 🚀
+                            New: Version 2.0 is live! 🚀
                         </div>
                         <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
                             {'WelcomeBack' + user?.username} 🍳
@@ -207,29 +207,29 @@ export default function Welcome() {
 
                     <div className="mt-16 rounded-3xl border border-dashed bg-muted/30 p-8">
                         <h3 className="mb-8 text-center text-lg font-medium uppercase tracking-widest text-muted-foreground">
-                            {t('Home.FeaturesTitle') || 'Discover More'}
+                            Platform Features
                         </h3>
                         <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
                             <div className="flex flex-col items-center space-y-3 text-center">
                                 <div className="rounded-2xl border bg-background p-3 shadow-sm">
                                     <Users className="h-6 w-6 text-primary" />
                                 </div>
-                                <h4 className="font-bold">{t('Home.Feature1Title')}</h4>
-                                <p className="text-sm text-muted-foreground">{t('Home.Feature1Desc')}</p>
+                                <h4 className="font-bold">Community Driven</h4>
+                                <p className="text-sm text-muted-foreground">Join thousands of home cooks sharing their family secrets.</p>
                             </div>
                             <div className="flex flex-col items-center space-y-3 text-center">
                                 <div className="rounded-2xl border bg-background p-3 shadow-sm">
                                     <Flame className="h-6 w-6 text-orange-500" />
                                 </div>
-                                <h4 className="font-bold">{t('Home.Feature2Title')}</h4>
-                                <p className="text-sm text-muted-foreground">{t('Home.Feature2Desc')}</p>
+                                <h4 className="font-bold">Scale & Save</h4>
+                                <p className="text-sm text-muted-foreground">Automatically adjust portions and save recipes for offline use.</p>
                             </div>
                             <div className="flex flex-col items-center space-y-3 text-center">
                                 <div className="rounded-2xl border bg-background p-3 shadow-sm">
                                     <Clock className="h-6 w-6 text-blue-500" />
                                 </div>
-                                <h4 className="font-bold">{t('Home.Feature3Title')}</h4>
-                                <p className="text-sm text-muted-foreground">{t('Home.Feature3Desc')}</p>
+                                <h4 className="font-bold">Meal Planning</h4>
+                                <p className="text-sm text-muted-foreground">Organize your week with our drag-and-drop recipe planner.</p>
                             </div>
                         </div>
                     </div>

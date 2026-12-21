@@ -8,6 +8,8 @@ pub fn register_recipe_routes(route: &mut Router){
         .group(|route| {
             route.prefix("/admin").group(|route| {
                 route.get("/", admin::show_admin_dashboard);
+                route.get("/recipe", admin::show_recipe_dashboard);
+                route.get("/recipe/create", admin::show_recipe_create);
             });
     });
 }

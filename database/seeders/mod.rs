@@ -1,3 +1,5 @@
+pub mod catalog;
+
 use crate::models::{Role, User};
 use laravel::db::seeder;
 use laravel::hash;

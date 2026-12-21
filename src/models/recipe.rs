@@ -1,6 +1,8 @@
 ﻿use crate::models::{IngredientGroup, RecipeNote, RecipeVersion, StepGroup, Tag, User};
 use laravel::model::{BelongsTo, BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::str::{Uuid, uuid};
+use laravel::time::civil::DateTime;
+use laravel::time::Timestamp;
 use serde_json::json;
 
 #[model]
@@ -17,6 +19,8 @@ pub struct Recipe {
     pub author_id: Option<Uuid>,
     pub is_private: bool,
     pub translations: serde_json::Value,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
 
     #[belongs_to(foreign_key = "author_id", owner_key = "id")]
     pub owner: BelongsTo<Option<User>>,

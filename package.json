@@ -36,6 +36,7 @@
     },
     "devDependencies": {
         "@iconify/react": "^6.0.5",
+        "@lingui/babel-plugin-lingui-macro": "^6.13.0",
         "@types/node": "^22.13.5",
         "@vgpu/wgsl": "^0.6.0",
         "concurrently": "^10.0.6",

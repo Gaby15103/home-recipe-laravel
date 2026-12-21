@@ -1,16 +1,6 @@
-﻿import {useState, type ReactNode} from 'react';
+﻿import {type ReactNode, useState} from 'react';
 import {Link, router, usePage} from '@inertiajs/react';
-import {
-    Book,
-    ChevronDown,
-    Folder,
-    Home,
-    LayoutGrid,
-    LogOut,
-    Menu,
-    Search,
-    Settings,
-} from 'lucide-react';
+import {Book, ChevronDown, Folder, Home, LayoutGrid, LogOut, Menu, Search, Settings,} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import {Input} from '@/components/ui/input';
 import {
@@ -81,12 +71,12 @@ interface AdminLayoutProps {
 
 const MAIN_NAV: NavItem[] = [
     {title: 'Return to client', href: '/recipe', icon: Home},
-    {title: 'Dashboard.tsx', href: '/admin/dashboard', icon: LayoutGrid},
+    {title: 'Dashboard', href: '/admin', icon: LayoutGrid},
     {
         title: 'Recipes',
         icon: Book,
         items: [
-            {title: 'List', href: '/recipe'},
+            {title: 'List', href: '/admin/recipe'},
             {title: 'Create', href: '/admin/recipe/create'},
         ],
     },
@@ -333,7 +323,7 @@ export default function AdminLayout({breadcrumbs = [], children}: AdminLayoutPro
                     </header>
 
                     <main className="min-h-0 flex-1 overflow-y-auto px-4 py-6 md:px-6">
-                        <div className="mx-auto w-full max-w-6xl">{children}</div>
+                        <div className="mx-auto w-full">{children}</div>
                     </main>
                 </SidebarInset>
             </div>

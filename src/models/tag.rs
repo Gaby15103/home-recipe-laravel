@@ -1,9 +1,10 @@
 ﻿use crate::models::Recipe;
 use laravel::model::{BelongsToMany, Faker, IntoCreate, create, factory, model};
+use laravel::str::Uuid;
 
 #[model]
 pub struct Tag {
-    pub id: u64,
+    pub id: Uuid,
     pub name: String,
 
     #[belongs_to_many(table = "recipe_tags", foreign_join_key = "tag_id", related_join_key = "recipe_id")]

@@ -2,23 +2,17 @@ use laravel::db::AnyTransaction;
 
 pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
     tx.schema()
-        .create("tags", |table| {
+        .create("steps", |table| {
             table.uuid("id").primary();
-            table.string("name").unique();
-        })
-        .await?;
-
-    tx.schema()
-        .create("recipe_tags", |table| {
             table
-                .foreign_uuid("recipe_id")
+                .foreign_uuid("step_group_id")
                 .constrained()
                 .cascade_on_delete();
-            table
-                .foreign_uuid("tag_id")
-                .constrained()
-                .cascade_on_delete();
-            table.primary(["recipe_id", "tag_id"]);
+            table.integer("position");
+            table.text("instruction");
+            table.string("image_url").nullable();
+            table.integer("duration_minutes").nullable();
+            table.unique(["step_group_id", "position"]);
         })
         .await
 }
