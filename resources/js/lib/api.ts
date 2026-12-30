@@ -1,4 +1,6 @@
-﻿export interface SystemHealth {
+﻿import {i18n} from "@lingui/core";
+
+export interface SystemHealth {
     status: string;
     version: string;
 }
@@ -25,4 +27,23 @@ export async function getHealth(): Promise<SystemHealth> {
         status: 'healthy',
         version,
     };
+}
+export async function apiJson<T>(url: string, method: string, body?: unknown): Promise<T> {
+    const token =
+        document.querySelector<HTMLMetaElement>('meta[name="csrf-token"]')?.content ?? '';
+    const res = await fetch(url, {
+        method,
+        credentials: 'same-origin',
+        headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+            ...(token ? { 'X-CSRF-TOKEN': token } : {}),
+        },
+        body: body !== undefined ? JSON.stringify(body) : undefined,
+    });
+    const data = (await res.json().catch(() => ({}))) as T & { message?: string };
+    if (!res.ok) {
+        throw new Error(data.message || i18n._('Request failed.'));
+    }
+    return data;
 }

@@ -1,8 +1,25 @@
 ﻿use crate::models::User;
 use laravel::auth::Authenticated;
+use laravel::inertia::{props, Page};
 use laravel::prelude::*;
-use laravel::storage;
+use laravel::{inertia, storage};
 use laravel::str::uuid;
+
+
+
+pub async fn show_public_settings() -> laravel::Result<Page> {
+    render_settings("public").await
+}
+
+pub async fn show_admin_settings() -> laravel::Result<Page> {
+    render_settings("admin").await
+}
+
+async fn render_settings(layout: &'static str) -> laravel::Result<Page> {
+    Ok(inertia::render("settings/Index", props! {
+        "layout" => layout,
+    }))
+}
 
 #[laravel::input]
 #[validate(authenticated)]
