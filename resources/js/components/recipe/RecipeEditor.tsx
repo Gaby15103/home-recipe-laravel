@@ -33,6 +33,7 @@ import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { apiJson } from '@/lib/api';
 import type { Language, RecipeCreate, Unit } from '@/types/RecipeCreate';
+import {buildRecipeFormData} from "@/lib/recipePayload";
 
 export interface RecipeEditorProps {
     mode: 'create' | 'edit';
@@ -116,9 +117,13 @@ export function RecipeEditor({
 
     const mainImagePreview = useMemo(() => {
         if (!recipe.image_url) return null;
-        return recipe.image_url instanceof File
-            ? URL.createObjectURL(recipe.image_url)
-            : recipe.image_url;
+        if (recipe.image_url instanceof File) {
+            return URL.createObjectURL(recipe.image_url);
+        }
+        if (typeof recipe.image_url === 'string') {
+            return resolveStorageUrl(recipe.image_url);
+        }
+        return null;
     }, [recipe.image_url]);
 
     useEffect(() => {
@@ -142,27 +147,29 @@ export function RecipeEditor({
         setSubmitting(true);
         setError(null);
 
-        const payload: RecipeCreate = {
-            ...recipe,
-            author_id: isStudio ? (props.auth?.user?.id ?? null) : recipe.author_id,
-            ...(options
-                ? {
-                    auto_translate: options.autoTranslate,
-                    target_locales: options.targetLocales,
-                }
-                : {}),
-        };
+        const resolvedAuthorId = isStudio ? (props.auth?.user?.id ?? null) : recipe.author_id;
+        const formData = buildRecipeFormData(recipe, resolvedAuthorId, options);
 
-        const method = isEdit ? 'put' : 'post';
-
-        router[method](submitUrl, payload as never, {
-            forceFormData: true,
-            onError: () => setError(i18n._('Failed to save recipe.')),
-            onFinish: () => {
-                setSubmitting(false);
-                setConfirmOpen(false);
-            },
-        });
+        if (isEdit) {
+            formData.append('_method', 'PUT');
+            router.post(submitUrl, formData, {
+                forceFormData: true,
+                onError: () => setError(i18n._('Failed to save recipe.')),
+                onFinish: () => {
+                    setSubmitting(false);
+                    setConfirmOpen(false);
+                },
+            });
+        } else {
+            router.post(submitUrl, formData, {
+                forceFormData: true,
+                onError: () => setError(i18n._('Failed to save recipe.')),
+                onFinish: () => {
+                    setSubmitting(false);
+                    setConfirmOpen(false);
+                },
+            });
+        }
     }
 
     async function handleGenerateTranslation() {
@@ -196,6 +203,13 @@ export function RecipeEditor({
             { title: i18n._('Recipes'), href: '/admin/recipe' },
             { title: isEdit ? i18n._('Edit') : i18n._('New Recipe') },
         ];
+
+    function resolveStorageUrl(value: string): string {
+        if (value.startsWith('http') || value.startsWith('/') || value.startsWith('blob:')) {
+            return value;
+        }
+        return `/storage/${value}`;
+    }
 
     return (
         <AdminLayout breadcrumbs={breadcrumbs}>

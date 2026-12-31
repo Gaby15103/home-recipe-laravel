@@ -59,3 +59,42 @@ export interface RecipeCreate {
     auto_translate?: boolean;
     target_locales?: string[];
 }
+
+/** Wire payload aligned with Rust CreateRecipeDto (multipart/FormData safe) */
+export interface RecipeCreatePayload {
+    source_locale: string;
+    title: string;
+    description: string | null;
+    image_url: File | string | null;
+    servings: number;
+    prep_time_minutes: number;
+    cook_time_minutes: number;
+    author: string | null;
+    author_id: string | null;
+    is_private: boolean;
+    tag_ids: (string | number)[];
+    new_tags: string[];
+    ingredient_groups: {
+        title: string;
+        position: number;
+        ingredients: {
+            unit_id: string;
+            name: string;
+            quantity: number | null;
+            note: string | null;
+            position: number;
+        }[];
+    }[];
+    step_groups: {
+        title: string;
+        position: number;
+        steps: {
+            position: number;
+            instruction: string;
+            image_url: string | null;
+            duration_minutes: number | null;
+        }[];
+    }[];
+    auto_translate?: boolean;
+    target_locales?: string[];
+}

@@ -119,7 +119,7 @@ export default function MainNavbar() {
                         href="/"
                         className="flex shrink-0 items-center gap-2 text-xl font-bold tracking-tight whitespace-nowrap"
                     >
-                        <span>🍳</span>
+                        <img src="/navbar-icon.svg" alt="navbar_icon" width="40" height="40"/>
                         <span className="hidden lg:inline-block">Home Recipes</span>
                     </Link>
 

@@ -1,10 +1,11 @@
-use crate::models::{Recipe, RecipeNote, Role, UserSession};
+use crate::models::{Comment, Recipe, RecipeNote, Role, UserSession};
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
 use laravel::model::{create, factory, model, BelongsToMany, Faker, HasMany, IntoCreate, Relation};
 use laravel::str::{Uuid, uuid};
 use laravel::time::Timestamp;
 use serde_json::json;
+use crate::models::rating::Rating;
 
 #[model]
 #[derive(Authenticatable)]
@@ -38,11 +39,20 @@ pub struct User {
 
     #[has_many(foreign_key = "author_id", local_key = "id")]
     pub recipe_notes: HasMany<RecipeNote>,
+
+    #[has_many]
+    pub comments: HasMany<Comment>,
+
+    #[has_many]
+    pub ratings: HasMany<Rating>,
 }
 
 impl User {
     pub fn has_any_role(&self, allowed: &[&str]) -> bool {
         self.roles.iter().any(|role| allowed.contains(&role.name.as_str()))
+    }
+    pub fn full_name(&self) -> String {
+        format!("{} {}", self.first_name, self.last_name)
     }
 }
 

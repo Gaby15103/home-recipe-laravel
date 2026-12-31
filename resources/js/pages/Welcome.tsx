@@ -87,14 +87,18 @@ export default function Welcome() {
         <div className="space-y-12 pb-10">
             {user ? (
                 <section className="space-y-12">
-                    <div className="flex flex-col gap-2">
+                    <div className="flex flex-col items-center gap-2 text-center">
                         <div className="mb-2 inline-flex w-fit items-center rounded-full border bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
                             New: Version 2.0 is live! 🚀
                         </div>
                         <h1 className="text-3xl font-bold tracking-tight md:text-5xl">
-                            {'WelcomeBack' + user?.username} 🍳
+                            Welcome back, {user.username} 🍳
                         </h1>
                         <p className="max-w-2xl text-lg text-muted-foreground">Ready To Cook</p>
+                        <div className="mt-6 w-full max-w-xs">
+                            <img src="/main-logo.svg" alt="Home Recipes" className="w-full dark:hidden" />
+                            <img src="/main-logo-white.svg" alt="Home Recipes" className="hidden w-full dark:block" />
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -150,58 +154,58 @@ export default function Welcome() {
                         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                             {isLoading
                                 ? Array.from({ length: 4 }).map((_, i) => (
-                                      <div key={i} className="animate-pulse rounded-xl border bg-card p-2">
-                                          <div className="mb-3 aspect-video rounded-lg bg-muted" />
-                                          <div className="space-y-2 px-2">
-                                              <div className="h-4 w-3/4 rounded bg-muted" />
-                                              <div className="h-3 w-1/2 rounded bg-muted" />
-                                          </div>
-                                      </div>
-                                  ))
+                                    <div key={i} className="animate-pulse rounded-xl border bg-card p-2">
+                                        <div className="mb-3 aspect-video rounded-lg bg-muted" />
+                                        <div className="space-y-2 px-2">
+                                            <div className="h-4 w-3/4 rounded bg-muted" />
+                                            <div className="h-3 w-1/2 rounded bg-muted" />
+                                        </div>
+                                    </div>
+                                ))
                                 : recentRecipes.map((recipe) => {
-                                      const imgSrc = getRecipeImageSrc(recipe.image_url);
-                                      const totalMinutes =
-                                          (recipe.prep_time_minutes ?? 0) + (recipe.cook_time_minutes ?? 0);
+                                    const imgSrc = getRecipeImageSrc(recipe.image_url);
+                                    const totalMinutes =
+                                        (recipe.prep_time_minutes ?? 0) + (recipe.cook_time_minutes ?? 0);
 
-                                      return (
-                                          <Link
-                                              key={recipe.id}
-                                              href={`/recipes/${recipe.id}`}
-                                              className="group relative rounded-xl border bg-card p-2 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
-                                          >
-                                              <div className="mb-3 aspect-video overflow-hidden rounded-lg bg-muted">
-                                                  {imgSrc ? (
-                                                      <img
-                                                          src={imgSrc}
-                                                          alt={recipe.title}
-                                                          className="h-full w-full object-cover transition-transform group-hover:scale-110"
-                                                      />
-                                                  ) : (
-                                                      <div className="flex h-full w-full items-center justify-center text-muted-foreground/40">
-                                                          <Utensils className="h-10 w-10" />
-                                                      </div>
-                                                  )}
-                                              </div>
-                                              <div className="px-2 pb-2">
-                                                  <h3 className="mb-2 truncate font-medium leading-none">
-                                                      {recipe.title}
-                                                  </h3>
-                                                  <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                                    return (
+                                        <Link
+                                            key={recipe.id}
+                                            href={`/recipes/${recipe.id}`}
+                                            className="group relative rounded-xl border bg-card p-2 shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+                                        >
+                                            <div className="mb-3 aspect-video overflow-hidden rounded-lg bg-muted">
+                                                {imgSrc ? (
+                                                    <img
+                                                        src={imgSrc}
+                                                        alt={recipe.title}
+                                                        className="h-full w-full object-cover transition-transform group-hover:scale-110"
+                                                    />
+                                                ) : (
+                                                    <div className="flex h-full w-full items-center justify-center text-muted-foreground/40">
+                                                        <Utensils className="h-10 w-10" />
+                                                    </div>
+                                                )}
+                                            </div>
+                                            <div className="px-2 pb-2">
+                                                <h3 className="mb-2 truncate font-medium leading-none">
+                                                    {recipe.title}
+                                                </h3>
+                                                <div className="flex items-center gap-3 text-xs text-muted-foreground">
                                                       <span className="flex items-center gap-1">
                                                           <Clock className="h-3 w-3" />
                                                           {totalMinutes}m
                                                       </span>
-                                                      {recipe.servings != null && (
-                                                          <span className="flex items-center gap-1">
+                                                    {recipe.servings != null && (
+                                                        <span className="flex items-center gap-1">
                                                               <Flame className="h-3 w-3" />
-                                                              {recipe.servings}
+                                                            {recipe.servings}
                                                           </span>
-                                                      )}
-                                                  </div>
-                                              </div>
-                                          </Link>
-                                      );
-                                  })}
+                                                    )}
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    );
+                                })}
                         </div>
                     </div>
 
@@ -239,8 +243,9 @@ export default function Welcome() {
                     <div className="mb-6 inline-flex items-center rounded-full border bg-primary px-2.5 py-0.5 text-xs font-semibold text-primary-foreground transition-colors">
                         New: Version 2.0 is live! 🚀
                     </div>
-                    <h1 className="mb-6 bg-linear-to-r from-primary to-orange-600 bg-clip-text text-4xl font-extrabold tracking-tight text-transparent sm:text-6xl">
-                        Home Recipes
+                    <h1 className="mb-6 w-full max-w-xs">
+                        <img src="/main-logo.svg" alt="Home Recipes" className="w-full dark:hidden" />
+                        <img src="/main-logo-white.svg" alt="Home Recipes" className="hidden w-full dark:block" />
                     </h1>
                     <p className="mb-10 max-w-2xl text-xl leading-relaxed text-muted-foreground">
                         Browse delicious homemade recipes and manage your own cookbook.

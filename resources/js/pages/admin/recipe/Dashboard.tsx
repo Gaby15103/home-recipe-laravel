@@ -5,7 +5,7 @@ import {
     Check,
     ChevronLeft,
     ChevronRight,
-    ExternalLink,
+    ExternalLink, Eye,
     Pencil,
     Plus,
     Search,
@@ -107,7 +107,6 @@ export default function AdminRecipeListPage({
 
     const breadcrumbs: BreadcrumbItem[] = [
         { title: i18n._('Admin'), href: '/admin' },
-        { title: i18n._('Content') },
         { title: i18n._('Recipes') },
     ];
 
@@ -474,6 +473,15 @@ export default function AdminRecipeListPage({
                                 </div>
 
                                 <div className="space-y-2">
+                                    <Button
+                                        className="w-full justify-center gap-2"
+                                        render={
+                                            <Link href={`/admin/recipe/${selectedRecipe.id}`} />
+                                        }
+                                    >
+                                        <Eye className="h-4 w-4" />
+                                        {i18n._('Inspect recipe')}
+                                    </Button>
                                     <Button
                                         className="w-full justify-center gap-2"
                                         render={

@@ -10,6 +10,8 @@ mod step_group;
 mod tag;
 mod user;
 mod user_session;
+mod comment;
+pub mod rating;
 
 pub use ingredient::{Ingredient, IngredientFactory};
 pub use ingredient_group::{IngredientGroup, IngredientGroupFactory};
@@ -23,3 +25,4 @@ pub use step_group::{StepGroup, StepGroupFactory};
 pub use tag::{Tag, TagFactory};
 pub use user::{User, UserFactory};
 pub use user_session::UserSession;
+pub use comment::Comment;

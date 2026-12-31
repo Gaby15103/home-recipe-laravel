@@ -1,9 +1,10 @@
-﻿use crate::models::{IngredientGroup, RecipeNote, RecipeVersion, StepGroup, Tag, User};
+﻿use crate::models::{Comment, IngredientGroup, RecipeNote, RecipeVersion, StepGroup, Tag, User};
 use laravel::model::{BelongsTo, BelongsToMany, Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::str::{Uuid, uuid};
 use laravel::time::civil::DateTime;
 use laravel::time::Timestamp;
 use serde_json::json;
+use crate::models::rating::Rating;
 
 #[model]
 pub struct Recipe {
@@ -39,6 +40,12 @@ pub struct Recipe {
 
     #[belongs_to_many(table = "recipe_tags", foreign_join_key = "recipe_id", related_join_key = "tag_id")]
     pub tags: BelongsToMany<Tag>,
+
+    #[has_many]
+    pub comments: HasMany<Comment>,
+
+    #[has_many]
+    pub ratings: HasMany<Rating>,
 }
 
 #[factory(Recipe)]

@@ -1,5 +1,6 @@
 ﻿use crate::models::{IngredientGroup, IngredientUnit};
 use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::numeric::Decimal;
 use laravel::str::{Uuid, uuid};
 
 #[model]
@@ -8,7 +9,7 @@ pub struct Ingredient {
     pub ingredient_group_id: Uuid,
     pub unit_id: Uuid,
     pub name: String,
-    pub quantity: Option<f64>,
+    pub quantity: Option<Decimal>,
     pub note: Option<String>,
     pub position: i32,
 
@@ -29,7 +30,7 @@ impl IngredientFactory {
             ingredient_group_id: uuid(),
             unit_id: uuid(),
             name: fake.word(),
-            quantity: Some(1.0),
+            quantity: Some(Decimal::from(1)),
             note: None::<String>,
             position: 1,
         })

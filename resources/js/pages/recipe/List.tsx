@@ -88,6 +88,7 @@ export default function RecipeList({ recipes, filters }: RecipeListProps) {
         applyFilters(cleared);
     }
 
+
     return (
         <div className="container mx-auto space-y-8 p-4">
             <div className="flex flex-col gap-2">
@@ -117,6 +118,12 @@ export default function RecipeList({ recipes, filters }: RecipeListProps) {
                         const tags = recipe.tags ?? [];
                         const totalMinutes = (recipe.prep_time_minutes ?? 0) + (recipe.cook_time_minutes ?? 0);
 
+                        const coverSrc = recipe.image_url
+                            ? recipe.image_url.startsWith('http') || recipe.image_url.startsWith('/')
+                                ? recipe.image_url
+                                : `/storage/${recipe.image_url}`
+                            : null;
+
                         return (
                             <Link
                                 key={recipe.id}
@@ -126,7 +133,7 @@ export default function RecipeList({ recipes, filters }: RecipeListProps) {
                                 <div className="relative aspect-video w-full overflow-hidden bg-muted">
                                     {recipe.image_url ? (
                                         <img
-                                            src={recipe.image_url}
+                                            src={coverSrc!}
                                             alt={recipe.title}
                                             className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                                         />
